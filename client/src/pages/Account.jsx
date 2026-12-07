@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { ArrowRight, Eye, EyeOff } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
 import { useAuth } from '../context/AuthContext'
 
 export default function Account({ register = false }) {
@@ -50,7 +49,6 @@ export default function Account({ register = false }) {
           <div className="account-switch">{register ? 'Already a part of our house?' : 'New to Zip Royal Tea Stall?'} <Link to={register ? '/login' : '/register'}>{register ? 'Sign in' : 'Create an account'}</Link></div>
         </div>
       </main>
-      <Footer />
     </>
   )
 }
