@@ -35,7 +35,7 @@ export default function Shop() {
     <>
       <Navbar />
       <main className="shop-page">
-        <div className="shop-intro"><span className="eyebrow">A good place to begin</span><h1>Find your <em>favourite.</em></h1><p>Small-batch teas for everyday rituals and the moments in between.</p><div className="shop-breadcrumb">Home <span>/</span> Shop</div></div>
+        <div className="shop-intro reveal" data-reveal="up"><span className="eyebrow">A good place to begin</span><h1>Find your <em>favourite.</em></h1><p>Small-batch teas for everyday rituals and the moments in between.</p><div className="shop-breadcrumb">Home <span>/</span> Shop</div></div>
         <div className="shop-layout">
           <aside className="shop-filters">
             <div className="filter-title"><SlidersHorizontal size={16} /> Refine your search</div>

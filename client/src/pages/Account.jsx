@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, ArrowRight, Eye, EyeOff } from 'lucide-react'
+import { ArrowRight, Eye, EyeOff } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
@@ -13,10 +13,11 @@ export default function Account({ register = false }) {
   const navigate = useNavigate()
   const location = useLocation()
   const from = location.state?.from?.pathname || location.state?.from || '/'
+  const destination = register ? from : '/'
 
   useEffect(() => {
-    if (!loading && user) navigate(from, { replace: true })
-  }, [from, loading, navigate, user])
+    if (!loading && user) navigate(destination, { replace: true })
+  }, [destination, loading, navigate, user])
 
   const handleSubmit = async event => {
     event.preventDefault()
@@ -26,7 +27,7 @@ export default function Account({ register = false }) {
     try {
       if (register) await registerAccount(form.get('name'), form.get('email'), form.get('password'))
       else await login(form.get('email'), form.get('password'))
-      navigate(from, { replace: true })
+      navigate(destination, { replace: true })
     } catch (apiError) {
       setError(apiError.message || 'Unable to complete this request.')
     } finally {
@@ -37,8 +38,8 @@ export default function Account({ register = false }) {
     <>
       <Navbar />
       <main className="account-page">
-        <div className="account-image"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1200&q=85" alt="A quiet cup of tea" /><span>There’s always time<br />for a good cup.</span></div>
-        <div className="account-form-wrap"><Link className="account-back" to="/"><ArrowLeft size={15} /> Back to the house</Link><span className="eyebrow">{register ? 'A seat at our table' : 'A familiar little ritual'}</span><h1>{register ? <>Come on <em>in.</em></> : <>Welcome <em>back.</em></>}</h1><p>{register ? 'Create an account for a few lovely extras.' : 'Sign in to pick up where you left off.'}</p>
+        <div className="account-image"><img src="/03_preview.avif" alt="Tea being poured into glass cups" /><span>There’s always time<br />for a good cup.</span></div>
+        <div className="account-form-wrap"><span className="eyebrow">{register ? 'A seat at our table' : 'A familiar little ritual'}</span><h1>{register ? <>Come on <em>in.</em></> : <>Welcome <em>back.</em></>}</h1><p>{register ? 'Create an account for a few lovely extras.' : 'Sign in to pick up where you left off.'}</p>
           <form onSubmit={handleSubmit}>
             {error && <div className="form-error">{error}</div>}
             {register && <label>Your name<input name="name" required autoComplete="name" placeholder="How should we call you?" /></label>}

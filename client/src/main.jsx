@@ -5,6 +5,7 @@ import App from './App.jsx'
 import { StoreProvider } from './context/StoreContext.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'
 import './styles.css'
+import './animations.css'
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

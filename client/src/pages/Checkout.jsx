@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, LockKeyhole } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
@@ -10,12 +10,17 @@ export default function Checkout() {
   const { cart, subtotal, updateQuantity, clearCart } = useStore()
   const [complete, setComplete] = useState(false)
   const [orderNumber, setOrderNumber] = useState('')
+  const [confirmedTotal, setConfirmedTotal] = useState(0)
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [confirmationOpen, setConfirmationOpen] = useState(false)
   const [deliveryDetails, setDeliveryDetails] = useState(null)
   const shipping = subtotal >= 1500 || subtotal === 0 ? 0 : 99
   const total = subtotal + shipping
+
+  useLayoutEffect(() => {
+    if (complete) window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [complete])
 
   const reviewOrder = event => {
     event.preventDefault()
@@ -55,6 +60,7 @@ export default function Checkout() {
         paymentMethod: 'cod',
       })
       setOrderNumber(data.data.orderNumber)
+      setConfirmedTotal(total)
       setComplete(true)
       clearCart()
     } catch (apiError) {
@@ -63,7 +69,21 @@ export default function Checkout() {
       setSubmitting(false)
     }
   }
-  if (complete) return <><Navbar /><main className="order-success"><span className="success-icon"><Check size={26} /></span><span className="eyebrow">A lovely choice</span><h1>Thank you<br />for your <em>order.</em></h1><p>Your Cash on Delivery order is confirmed. We’ll prepare your tea with care.</p><span className="order-number">{orderNumber ? `ORDER ${orderNumber}` : 'ORDER CONFIRMED'}</span><Link to="/shop" className="text-link">Back to the tea cabinet <ArrowRight size={15} /></Link></main><Footer /></>
+  if (complete) return (
+    <>
+      <Navbar confirmation />
+      <main className="order-success order-success--confirmed" aria-labelledby="order-success-title">
+        <span className="success-icon"><Check size={26} /></span>
+        <span className="eyebrow">A lovely choice</span>
+        <h1 id="order-success-title">Thank you<br />for your <em>order.</em></h1>
+        <p>Your Cash on Delivery order is confirmed. We’ll prepare your tea with care.</p>
+        <p className="order-success-amount"><span>Amount due on delivery</span><strong>₹{confirmedTotal.toLocaleString('en-IN')}</strong></p>
+        <span className="order-number">{orderNumber ? `ORDER ${orderNumber}` : 'ORDER CONFIRMED'}</span>
+        <Link to="/shop" className="text-link order-success-link">Back to the tea cabinet <ArrowRight size={15} /></Link>
+      </main>
+      <Footer />
+    </>
+  )
   if (!cart.length) return <><Navbar /><main className="empty-cart checkout-empty"><span className="eyebrow">Nothing to check out</span><h1>Your bag’s <em>empty.</em></h1><Link to="/shop" className="button button-dark">Find something lovely <ArrowRight size={16} /></Link></main><Footer /></>
   return (
     <>
